@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Echipe - Liga Sportiva CUTM</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+
+  
+  <link rel="stylesheet" href="echipe.css">
+</head>
+<body>
+
+
+  <header class="header">
+    <div class="logo-zona">
+      <img src="logo.png" alt="Logo CUTM" class="logo">
+      <span class="linie-verticala"></span>
+      <span class="titlu-site">Liga Sportiva CUTM</span>
+    </div>
+
+    <nav class="meniu">
+      <button class="meniu-link" onclick="openAcasa()">Acasă</button>
+      <button class="meniu-link activ" onclick="openEchipe()">Echipe</button>
+      <button class="meniu-link" onclick="openInscriere()">Înscrie-te</button>
+    </nav>
+  </header>
+
+  <main class="pagina-echipe">
+    <h1 class="titlu-pagina">Echipele noastre</h1>
+    <p class="subtitlu-pagina">
+      Descoperă loturile sportive ale Colegiului UTM, verifică locurile disponibile și alătură-te echipei care te reprezintă.
+    </p>
+    <div class="echipe">
+
+      <article class="echipa">
+        <img src="volei-cutm.jpg" alt="Volei" class="echipa-imagine">
+        <div class="echipa-info">
+          <h2>Volei CUTM</h2>
+          <div class="echipa-continut">
+            <ul>
+              <li>Jucatori echipa fete: 8/18</li>
+              <li>Jucatori echipa baieti:12/18</li>
+              <li>Antrenor: Popescu Ion</li>
+              <li>Meciuri:10</li>
+            </ul>
+            <button class="buton" onclick="openInscriere()">ÎNSCRIE-TE</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="echipa">
+        <img src="fotbal-cutm.jpg" alt="Fotbal" class="echipa-imagine">
+        <div class="echipa-info">
+          <h2>Fotbal CUTM</h2>
+          <div class="echipa-continut">
+            <ul>
+              <li>Jucatori echipa baieti:15/20</li>
+              <li>Antrenor: Rusu Andrei</li>
+              <li>Meciuri:15</li>
+            </ul>
+            <button class="buton" onclick="openInscriere()">ÎNSCRIE-TE</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="echipa">
+        <img src="baschet-cutm.jpg" alt="Baschet" class="echipa-imagine">
+        <div class="echipa-info">
+          <h2>Baschet CUTM</h2>
+          <div class="echipa-continut">
+            <ul>
+              <li>Jucatori echipa fete: 10/12</li>
+              <li>Jucatori echipa baieti:9/12</li>
+              <li>Antrenor: Ionescu Mihai</li>
+              <li>Meciuri:12</li>
+            </ul>
+            <button class="buton" onclick="openInscriere()">ÎNSCRIE-TE</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="echipa">
+        <img src="atletica-cutm.jpg" alt="Atletica" class="echipa-imagine">
+        <div class="echipa-info">
+          <h2>Atletica CUTM</h2>
+          <div class="echipa-continut">
+            <ul>
+              <li>Jucatori echipa fete: 4/6</li>
+              <li>Jucatori echipa baieti:5/6</li>
+              <li>Antrenor: Caraman Sergiu</li>
+              <li>Meciuri:3</li>
+            </ul>
+            <button class="buton" onclick="openInscriere()">ÎNSCRIE-TE</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="echipa">
+        <img src="dame-cutm.jpg" alt="Dame" class="echipa-imagine">
+        <div class="echipa-info">
+          <h2>Dame CUTM</h2>
+          <div class="echipa-continut">
+            <ul>
+              <li>Jucatori echipa fete: 8/10</li>
+              <li>Jucatori echipa baieti:5/10</li>
+              <li>Antrenor: Vasiliu Elena</li>
+              <li>Turneu: Utm Open</li>
+            </ul>
+            <button class="buton" onclick="openInscriere()">ÎNSCRIE-TE</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  
+  <footer class="footer">
+    <div class="logo-zona">
+      <img src="logo.png" alt="Logo CUTM" class="logo">
+      <span class="linie-verticala"></span>
+      <span class="titlu-site">Liga Sportiva CUTM</span>
+    </div>
+
+    <div class="contact">
+      <h4>Contact</h4>
+      <p>097845609</p>
+      <p>sport.cutm@gmail.com</p>
+    </div>
+  </footer>
+
+  <script src="liga.js"></script>
+</body>
+</html>

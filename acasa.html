@@ -1,0 +1,108 @@
+
+    <!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liga Sportiva CUTM</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="acasa.css">
+</head>
+<body>
+
+
+  <header class="header">
+    <div class="logo-zona">
+      <img src="logo.png" alt="Logo CUTM" class="logo">
+      <span class="linie-verticala"></span>
+      <span class="titlu-site">Liga Sportiva CUTM</span>
+    </div>
+
+    <nav class="meniu">
+    
+      <button class="meniu-link activ" onclick="openAcasa()">Acasă</button>
+      <button class="meniu-link" onclick="openEchipe()">Echipe</button>
+      <button class="meniu-link" onclick="openInscriere()">Înscrie-te</button>
+    </nav>
+  </header>
+
+  <main>
+  
+    <section class="hero">
+      <div class="hero-text">
+        <h1>ALEGE SA FII<br>CAMPION CU CUTM!</h1>
+        <p>Alatura-te echipelor sportive ale Colegiului UTM!</p>
+        <div class="hero-butoane">
+          <button class="buton" onclick="openInscriere()">ÎNSCRIE-TE ACUM</button>
+          <button class="buton" onclick="openEchipe()">VEZI ECHIPELE</button>
+        </div>
+      </div>
+      <img src="banner-acasa.jpg" alt="Mingi sportive" class="hero-imagine">
+    </section>
+
+  
+    <section class="sporturi">
+      <h2>SPORTURILE NOASTRE</h2>
+
+      <div class="carduri">
+        <div class="card-sport">
+          <div class="icon">🏐</div>
+          <h3>VOLEI CUTM</h3>
+          <p>Echipa oficiala<br>de volei</p>
+          <button class="buton" onclick="openEchipe()">VEZI ECHIPA</button>
+        </div>
+
+        <div class="card-sport">
+          <div class="icon">⚽</div>
+          <h3>FOTBAL CUTM</h3>
+          <p>Reprezinta<br>CUTM pe teren</p>
+          <button class="buton" onclick="openEchipe()">VEZI ECHIPA</button>
+        </div>
+
+        <div class="card-sport">
+          <div class="icon">🏀</div>
+          <h3>BASCHET CUTM</h3>
+          <p>Energie, echipa, competiție</p>
+          <button class="buton" onclick="openEchipe()">VEZI ECHIPA</button>
+        </div>
+
+        <div class="card-sport">
+          <div class="icon">🏃</div>
+          <h3>ATLETICA CUTM</h3>
+          <p>Viteză, rezistență<br>și performanța</p>
+          <button class="buton" onclick="openEchipe()">VEZI ECHIPA</button>
+        </div>
+
+        <div class="card-sport">
+          <div class="icon">♛</div>
+          <h3>DAME CUTM</h3>
+          <p>Inteligența<br>feminina</p>
+          <button class="buton" onclick="openEchipe()">VEZI ECHIPA</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  
+  <footer class="footer">
+    <div class="logo-zona">
+      <img src="logo.png" alt="Logo CUTM" class="logo">
+      <span class="linie-verticala"></span>
+      <span class="titlu-site">Liga Sportiva CUTM</span>
+    </div>
+
+    <div class="contact">
+      <h4>Contact</h4>
+      <p>097845609</p>
+      <p>sport.cutm@gmail.com</p>
+    </div>
+  </footer>
+
+
+  <script src="liga.js"></script>
+</body>
+</html>
