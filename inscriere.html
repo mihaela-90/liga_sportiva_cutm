@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Înscrie-te - Liga Sportiva CUTM</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="acasa.css">
+  <link rel="stylesheet" href="inscriere.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="logo-zona">
+      <img src="logo.png" alt="Logo CUTM" class="logo">
+      <span class="linie-verticala"></span>
+      <span class="titlu-site">Liga Sportiva CUTM</span>
+    </div>
+
+    <nav class="meniu">
+      <button class="meniu-link" onclick="openAcasa()">Acasă</button>
+      <button class="meniu-link" onclick="openEchipe()">Echipe</button>
+      <button class="meniu-link activ" onclick="openInscriere()">Înscrie-te</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="enrollment-section">
+      <div class="enrollment-container">
+        <h2>Înscrie-te în Liga Sportivă CUTM</h2>
+        <p class="enrollment-subtitle">Completează formularul de mai jos pentru a te înscrie într-o echipă. Locurile sunt limitate!</p>
+
+        <form id="form-inscriere" class="enroll-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="nume">Nume și Prenume *</label>
+              <input type="text" id="nume" name="nume" placeholder="ex. Ion Popescu" required>
+            </div>
+
+            <div class="form-group">
+              <label for="grupa">Grupa *</label>
+              <input type="text" id="grupa" name="grupa" placeholder="ex. DAW-251" required>
+            </div>
+
+            <div class="form-group">
+              <label for="echipa">Echipa Dorită *</label>
+              <select id="echipa" name="echipa" required>
+                <option value="">Alege echipa</option>
+                <option value="Volei CUTM">Volei CUTM</option>
+                <option value="Fotbal CUTM">Fotbal CUTM</option>
+                <option value="Baschet CUTM">Baschet CUTM</option>
+                <option value="Atletica CUTM">Atletica CUTM</option>
+                <option value="Dame CUTM">Dame CUTM</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="an_studiu">Anul de Studiu *</label>
+              <select id="an_studiu" name="an_studiu" required>
+                <option value="">Alege anul</option>
+                <option value="Anul I">Anul I</option>
+                <option value="Anul II">Anul II</option>
+                <option value="Anul III">Anul III</option>
+                <option value="Anul IV">Anul IV</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="telefon">Număr de Telefon *</label>
+              <input type="tel" id="telefon" name="telefon" placeholder="ex. +373 69 123456" required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" placeholder="ex. ion.popescu@gmail.com" required>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="comentarii">Comentarii sau Întrebări Suplimentare</label>
+              <textarea id="comentarii" name="comentarii" rows="4" placeholder="Opțional..."></textarea>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <button type="submit" class="submit-btn">Trimite Înscrierea</button>
+            <p id="status-mesaj" class="status-text"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="logo-zona">
+      <img src="logo.png" alt="Logo CUTM" class="logo">
+      <span class="linie-verticala"></span>
+      <span class="titlu-site">Liga Sportiva CUTM</span>
+    </div>
+
+    <div class="contact">
+      <h4>Contact</h4>
+      <p>097845609</p>
+      <p>sport.cutm@gmail.com</p>
+    </div>
+  </footer>
+
+  <script src="liga.js"></script>
+  <script>
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyTPShDUz-BIONuEaGqHTlCWydoLkd8bLJFAK-QT8w_M3Ye1RD0E8JG9daRJQ6JhM9U/exec";
+
+    document.getElementById("form-inscriere").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const btnSubmit = document.querySelector(".submit-btn");
+      const statusMesaj = document.getElementById("status-mesaj");
+      btnSubmit.disabled = true;
+      statusMesaj.textContent = "Se trimite înscrierea...";
+      statusMesaj.classList.remove("error", "success");
+
+      if (!WEB_APP_URL || WEB_APP_URL.startsWith("PUNE_AICI")) {
+        statusMesaj.textContent = "Adaugă mai întâi URL-ul de la Google Apps Script.";
+        statusMesaj.classList.add("error");
+        btnSubmit.disabled = false;
+        return;
+      }
+
+      const formData = new FormData(this);
+      const data = Object.fromEntries(formData.entries());
+
+      fetch(WEB_APP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+      })
+      .then(() => {
+        statusMesaj.textContent = "Înscrierea a fost trimisă cu succes! Veți fi contactat în scurt timp.";
+        statusMesaj.classList.add("success");
+        this.reset();
+      })
+      .catch((error) => {
+        console.error("Eroare:", error);
+        statusMesaj.textContent = "A apărut o eroare. Vă rugăm să încercați din nou mai târziu.";
+        statusMesaj.classList.add("error");
+      })
+      .finally(() => {
+        btnSubmit.disabled = false;
+      });
+    });
+  </script>
+
+</body>
+</html>
